@@ -43,9 +43,13 @@ MCA-MySQL-Practical-2026-27/
 │
 ├── README.md
 │
-├── Day01_MySQL_Basics/
-│   ├── README.md
-│   ├── 01_College_db.sql
+├── Day01_MySQL_Basics
+│   ├── 01_database_creation.sql
+│   ├── 02_department_table.sql
+│   ├── 03_student_table.sql
+│   ├── 04_course_table.sql
+│   ├── 05_constraint_testing.sql
+│   └── README.md
 │ 
 │
 ├── Day02_DML/
