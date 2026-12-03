@@ -94,9 +94,6 @@ Errors are treated as part of the learning process.
 
 When an error occurs, its details and correction are documented using SQL comments or the corresponding daily README.
 
-Execution screenshots may also be maintained as supplementary evidence.
-
-The objective is not just to collect working SQL queries, but to understand, debug, and improve them independently.
 
 ## 7. Version Control and GitHub Workflow
 
