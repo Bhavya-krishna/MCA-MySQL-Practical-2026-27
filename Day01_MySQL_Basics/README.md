@@ -30,10 +30,11 @@ Run the scripts in this order:
 
 | Order | File | Purpose |
 |---:|---|---|
-| 1 | `02_department_table.sql` | Creates and verifies the `department` table. |
-| 2 | `03_student_table.sql` | Creates the `student` table and its constraints. |
-| 3 | `04_course_table.sql` | Creates and verifies the `course` table. |
-| 4 | `05_constraint_testing.sql` | Inserts sample department and student records and displays them. |
+| 1 | `01_database_creation.sql` | Creates the database. |
+| 2 | `02_department_table.sql` | Creates and verifies the `department` table. |
+| 3 | `03_student_table.sql` | Creates the `student` table and its constraints. |
+| 4 | `04_course_table.sql` | Creates and verifies the `course` table. |
+| 5 | `05_constraint_testing.sql` | Inserts sample department and student records and displays them. |
 
 **Important:** The `student` table has a foreign key referencing `department`. Create `department` before creating or inserting records into `student`.
 
