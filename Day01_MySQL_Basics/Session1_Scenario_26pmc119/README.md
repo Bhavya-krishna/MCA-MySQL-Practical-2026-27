@@ -123,21 +123,6 @@ The final section of the SQL file contains five test INSERT statements. These ar
 6. Review the output and table data.
 7. Execute the intentional test INSERT statements individually to observe the expected errors.
 
-### Option B: MySQL Command Line
-
-Open Command Prompt or a terminal and run:
-
-```bash
-mysql -u root -p
-```
-
-Enter your MySQL password. Then execute the SQL script from the MySQL prompt:
-
-```sql
-SOURCE C:/path/to/Session1_Scenario_26pmc119.sql;
-```
-
-Replace the example path with the actual location of the downloaded SQL file. Use forward slashes in the path.
 
 > **Execution tip:** If you run the entire script at once, an expected error may appear in the output. This is intentional. For a clearer practical demonstration, execute the setup and valid INSERT statements first, then run each test INSERT separately.
 
