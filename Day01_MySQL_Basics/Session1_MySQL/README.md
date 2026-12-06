@@ -7,16 +7,16 @@ member details.
 The script demonstrates primary keys, auto-incrementing IDs, NOT NULL,
 UNIQUE, CHECK, and DEFAULT constraints.
 Files
-- Session1_MySQL_Commented.sql --- SQL commands with comments
+- Session1_MySQL.sql --- SQL commands with comments
   explaining each command and constraint.
-- README_Library_Database.md --- this guide.
+- README.md --- this guide.
 Requirements
 - MySQL Server (MySQL 8.0.16 or later recommended for enforced CHECK
   constraints).
 - MySQL Workbench or another MySQL client.
 How to Run
 1. Open MySQL Workbench and connect to your MySQL server.
-2. Open Session1_MySQL_Commented.sql.
+2. Open a query tab.
 3. Execute the script from top to bottom.
 4. Review the Action Output panel for errors or successful execution.
 The script creates the database if needed, selects it, creates both
