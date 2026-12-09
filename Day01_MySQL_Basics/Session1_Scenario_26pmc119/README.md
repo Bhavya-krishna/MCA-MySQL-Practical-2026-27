@@ -33,6 +33,27 @@ The database contains the following four tables:
 | `patient` | Stores patient details, date of birth, phone number, and blood group. |
 | `appointment` | Stores appointment details and links each appointment to a patient and a doctor. |
 
+
+### Table structure screenshots
+
+The following screenshots show the columns, data types, keys, defaults, and other properties of each table in MySQL Workbench.
+
+**Department table**
+
+![Department table structure](screenshots/department_structure.png)
+
+**Doctor table**
+
+![Doctor table structure](screenshots/doctor_structure.png)
+
+**Patient table**
+
+![Patient table structure](screenshots/patient_structure.png)
+
+**Appointment table**
+
+![Appointment table structure](screenshots/appointment_structure.png)
+
 ### Table relationships
 
 - One department can have multiple doctors.
@@ -91,6 +112,27 @@ The script inserts:
 The appointment status is not explicitly supplied in the sample appointment INSERT. MySQL therefore uses the column's default value, `Scheduled`.
 
 The constraint-testing section later inserts one additional valid patient, Patient One.
+
+
+### Sample data screenshots
+
+These screenshots show the records inserted into the four tables after the successful setup and sample-data statements were executed.
+
+**Department records**
+
+![Department records](screenshots/department_records.png)
+
+**Doctor records**
+
+![Doctor records](screenshots/doctor_records.png)
+
+**Patient records**
+
+![Patient records](screenshots/patient_records.png)
+
+**Appointment records**
+
+![Appointment records](screenshots/appointment_records.png)
 
 ## 6. Intentional Constraint Tests and Expected Results
 
@@ -179,7 +221,8 @@ After completing this practical, a student should be able to:
 ## 10. Files
 
 - `Session1_Scenario_26pmc119.sql` - Complete SQL script, including schema creation, sample data, verification queries, and commented intentional error tests.
-- `README.md` - Project overview, database structure, constraints, expected test results, and execution instructions.
+- `README.md` - Project overview, database structure, screenshots, constraints, expected test results, and execution instructions.
+- `screenshots/` - MySQL Workbench screenshots showing the structure and sample records of all four tables.
 
 ---
 
