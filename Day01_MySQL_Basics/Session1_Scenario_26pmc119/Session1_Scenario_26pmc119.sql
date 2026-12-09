@@ -1,13 +1,4 @@
 /*
---------------------------------------------------
-Course       : MySQL Practical
-Session      : Day 01 - MySQL Basics
-Topic        : CityCare Hospital Database Design
-Purpose      : Creates a hospital database with Department, Doctor,
-               Patient, and Appointment tables.
-Author       : Ajay M Mathew
-Date         : 06-12-2026
---------------------------------------------------
 Tables Created:
 1. department
 2. doctor
@@ -24,8 +15,6 @@ Constraints Demonstrated:
 7. DEFAULT
 
 The final section contains intentional test INSERT statements.
-Read the comments before executing those statements.
---------------------------------------------------
 */
 
 CREATE DATABASE citycare_db;
