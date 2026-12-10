@@ -1,4 +1,8 @@
 /*
+<<<<<<< HEAD
+=======
+
+>>>>>>> d757833 (Day01_MySQL_Basics)
 Tables Created:
 1. department
 2. doctor
@@ -15,6 +19,10 @@ Constraints Demonstrated:
 7. DEFAULT
 
 The final section contains intentional test INSERT statements.
+<<<<<<< HEAD
+=======
+
+>>>>>>> d757833 (Day01_MySQL_Basics)
 */
 
 CREATE DATABASE citycare_db;

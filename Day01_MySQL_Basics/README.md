@@ -48,6 +48,10 @@ Run the scripts in this order:
 | `department_name` | VARCHAR(50) | NOT NULL and UNIQUE |
 | `building` | VARCHAR(50) | Defaults to `Main Block` |
 
+**Department table structure (MySQL Workbench)**
+
+![Department table structure](screenshots/department_structure.png)
+
 ### 5.2 Student
 
 | Column | Data type | Constraint / purpose |
@@ -60,6 +64,10 @@ Run the scripts in this order:
 | `status` | VARCHAR(20) | Defaults to `Active` |
 | `department_id` | INT | NOT NULL; foreign key referencing `department(department_id)` |
 
+**Student table structure (MySQL Workbench)**
+
+![Student table structure](screenshots/student_structure.png)
+
 ### 5.3 Course
 
 | Column | Data type | Constraint / purpose |
@@ -69,6 +77,10 @@ Run the scripts in this order:
 | `course_code` | VARCHAR(20) | UNIQUE |
 | `duration` | INT | Optional |
 | `fees` | DECIMAL(10,2) | Optional; stores values with two decimal places |
+
+**Course table structure (MySQL Workbench)**
+
+![Course table structure](screenshots/course_structure.png)
 
 ## 6. SQL Concepts Practised
 
@@ -103,6 +115,20 @@ The constraint-testing script inserts these records:
 | Arun Kumar | arun@gmail.com | 21 | 2026-06-01 | 1 |
 
 The student insert assumes department ID `1` belongs to the intended department. Auto-increment IDs can differ depending on earlier inserts, so verify the department IDs before running the student insert.
+
+### MySQL Workbench record screenshots
+
+**Department records**
+
+![Department records](screenshots/department_records.png)
+
+**Student records**
+
+![Student records](screenshots/student_records.png)
+
+**Course records**
+
+![Course records](screenshots/course_records.png)
 
 ## 8. Verification Queries
 
@@ -152,6 +178,10 @@ After completing this practical, I gained experience in:
 - Identifying common SQL errors and understanding their corrections.
 
 ---
+
+## 11. Screenshots
+
+The `screenshots/` folder contains the MySQL Workbench images referenced above. Keep this folder alongside `README.md` so the images display correctly on GitHub.
 
 **Status:** Table creation and basic constraint practical scripts prepared. Update the execution status after verifying successful execution in MySQL Workbench.
 
