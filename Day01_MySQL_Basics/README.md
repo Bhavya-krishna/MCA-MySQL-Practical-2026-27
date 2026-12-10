@@ -1,3 +1,4 @@
+
 # MySQL Practical: Table Creation and Constraints
 
 **Topic:** Creating tables, applying constraints, inserting records, and verifying data.
@@ -48,9 +49,9 @@ Run the scripts in this order:
 | `department_name` | VARCHAR(50) | NOT NULL and UNIQUE |
 | `building` | VARCHAR(50) | Defaults to `Main Block` |
 
-**Department table structure (MySQL Workbench)**
+**Department Table Structure**
 
-![Department table structure](screenshots/department_structure.png)
+![Department Table Structure](screenshots/department_structure.png)
 
 ### 5.2 Student
 
@@ -64,9 +65,9 @@ Run the scripts in this order:
 | `status` | VARCHAR(20) | Defaults to `Active` |
 | `department_id` | INT | NOT NULL; foreign key referencing `department(department_id)` |
 
-**Student table structure (MySQL Workbench)**
+**Student Table Structure**
 
-![Student table structure](screenshots/student_structure.png)
+![Student Table Structure](screenshots/student_structure.png)
 
 ### 5.3 Course
 
@@ -78,9 +79,9 @@ Run the scripts in this order:
 | `duration` | INT | Optional |
 | `fees` | DECIMAL(10,2) | Optional; stores values with two decimal places |
 
-**Course table structure (MySQL Workbench)**
+**Course Table Structure**
 
-![Course table structure](screenshots/course_structure.png)
+![Course Table Structure](screenshots/course_structure.png)
 
 ## 6. SQL Concepts Practised
 
@@ -116,19 +117,17 @@ The constraint-testing script inserts these records:
 
 The student insert assumes department ID `1` belongs to the intended department. Auto-increment IDs can differ depending on earlier inserts, so verify the department IDs before running the student insert.
 
-### MySQL Workbench record screenshots
+### 7.1 Department Records
 
-**Department records**
+![Department Records](screenshots/department_records.png)
 
-![Department records](screenshots/department_records.png)
+### 7.2 Student Records
 
-**Student records**
+![Student Records](screenshots/student_records.png)
 
-![Student records](screenshots/student_records.png)
+### 7.3 Course Records
 
-**Course records**
-
-![Course records](screenshots/course_records.png)
+![Course Records](screenshots/course_records.png)
 
 ## 8. Verification Queries
 
@@ -157,7 +156,7 @@ Only Error 1007 is documented as an error encountered in the preceding database-
 | **1452** | Foreign key constraint fails because the referenced department ID does not exist. | Insert the department first and verify its ID before inserting the student. |
 | **3819** | A CHECK constraint is violated, such as inserting an age below 18. | Enter an age of 18 or above. |
 
-### Additional notes
+### Additional Notes
 
 - `CREATE TABLE IF NOT EXISTS` prevents an error when a table already exists, but it does not modify the existing table's columns or constraints.
 - The `CHECK` constraint is enforced by MySQL 8.0.46.
@@ -178,10 +177,6 @@ After completing this practical, I gained experience in:
 - Identifying common SQL errors and understanding their corrections.
 
 ---
-
-## 11. Screenshots
-
-The `screenshots/` folder contains the MySQL Workbench images referenced above. Keep this folder alongside `README.md` so the images display correctly on GitHub.
 
 **Status:** Table creation and basic constraint practical scripts prepared. Update the execution status after verifying successful execution in MySQL Workbench.
 
