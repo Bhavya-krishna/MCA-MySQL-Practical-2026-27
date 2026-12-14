@@ -488,6 +488,79 @@ SHOW TABLE STATUS LIKE 'book';
 
 The screenshots are arranged in execution order and embedded in the relevant sections above.
 
+## 12. Theory Questions and Answers
+
+This section records the written answers for the conceptual questions in the practical worksheet. These explanations complement the SQL demonstrations above. Where the worksheet asks for an error test that is not present in the supplied SQL file, the expected MySQL behaviour is described rather than presented as an executed result.
+
+### Q1. What do `Key_name`, `Column_name`, and `Non_unique` mean in `SHOW INDEX`?
+
+- **`Key_name`** is the name of the index. For example, `idx_student_name`.
+- **`Column_name`** identifies the table column included in that index. For a composite index, MySQL displays one row per indexed column.
+- **`Non_unique`** indicates whether duplicate index values are permitted: `0` means the index is unique, while `1` means it is non-unique.
+
+### Q2. What happens when duplicate values exist while creating an index on `course_code`?
+
+A regular, non-unique index allows duplicate values, so creating it does **not** fail merely because duplicates exist. A **unique** index does not allow duplicate non-`NULL` values. If duplicates already exist, creating the unique index fails with MySQL error **1062 (`Duplicate entry`)**. The supplied SQL defines `course_code` as `UNIQUE` in the table and then creates `idx_course_code` as a unique index; it does not include the duplicate-insert test.
+
+### Q3. Why is a composite index useful for the department and status query?
+
+The composite index on `(department_id, status)` can help MySQL locate rows matching both conditions without having to examine as many table rows, particularly when the table is large; its column order also follows the leftmost-prefix rule.
+
+### Q5. What is the difference between a PRIMARY KEY and a UNIQUE index?
+
+A table can have only **one PRIMARY KEY**, and its columns cannot contain `NULL`. A table can have **multiple UNIQUE indexes**. A UNIQUE index prevents duplicate non-`NULL` values, but MySQL permits multiple `NULL` values in a UNIQUE index because `NULL` represents an unknown value. Both enforce uniqueness for their non-`NULL` key values.
+
+### Q9. What happens when a student aged 65 is inserted after adding `chk_age_max`?
+
+The constraint `CHECK (age <= 60)` rejects a row whose `age` is 65. On MySQL versions that enforce CHECK constraints, the insert fails with error **3819**, indicating that the check constraint is violated. The supplied SQL adds the constraint but does not contain the age-65 test insert. CHECK constraint enforcement is supported in MySQL 8.0.16 and later; older versions may parse but not enforce CHECK constraints.
+
+### Q10. What happens when a department is inserted without a building value?
+
+If the `building` column is omitted from an `INSERT` statement, MySQL supplies its default value, `'Main Block'`, for that row. This is demonstrated by the insert for `Mechanical Engineering`, which omits `building` after the column has been added with that default.
+
+### Q14. Give two differences between TRUNCATE TABLE and DELETE FROM.
+
+1. **Rows selected:** `DELETE` can remove selected rows with a `WHERE` clause. `TRUNCATE TABLE` removes all rows and does not accept a `WHERE` clause.
+2. **Operation and counter:** `TRUNCATE TABLE` is a DDL operation that is generally faster for clearing a whole table and resets its `AUTO_INCREMENT` counter. `DELETE` is a DML operation; deleting all rows normally does not reset the counter automatically.
+
+**Rollback note:** In MySQL, `TRUNCATE TABLE` causes an implicit commit and cannot be rolled back as a normal transactional `DELETE` can. Exact behaviour also depends on the storage engine and transaction context.
+
+### Q15. What happens when department is truncated while student references it?
+
+MySQL rejects `TRUNCATE TABLE department` while a foreign-key constraint from `student` references `department`. The expected error is **1701**: `Cannot truncate a table referenced in a foreign key constraint`.
+
+A safe approach depends on the goal:
+
+- To remove the data while keeping the relationship, delete the referencing rows from `student` first, then use `DELETE FROM department` (or delete only the intended parent rows). This preserves the foreign-key definition.
+- If truncation is specifically required, plan a controlled schema change: drop the referencing foreign-key constraint, truncate the parent table, and recreate the constraint with the intended rules. Back up the data and verify referential integrity before doing this. Do not casually disable `FOREIGN_KEY_CHECKS` as a shortcut.
+
+The supplied SQL file does not execute this failing TRUNCATE test.
+
+### Q17. Why is DROP TABLE IF EXISTS useful in repeatable lab scripts?
+
+`DROP TABLE IF EXISTS department_copy;` drops the table if it exists and avoids an error if it is already absent. This makes setup and cleanup scripts easier to run repeatedly. MySQL may still issue a note when the table does not exist.
+
+### Q18. Why would DROP TABLE department fail while student references it?
+
+The foreign-key constraint from `student.department_id` to `department.department_id` prevents the referenced parent table from being dropped. MySQL reports that the parent table is needed by a foreign-key constraint (commonly error **3730**).
+
+Before dropping the parent table, first inspect and intentionally remove or change the dependent relationship. For example, drop the foreign-key constraint from `student` (or drop the child table first if it is no longer needed), then drop `department`. If the goal is only to remove records rather than the table itself, delete dependent student rows first and then delete the department rows. The worksheet specifically says not to execute the DROP operation, and the supplied SQL file does not drop `department`.
+
+### Q20. Why is TRUNCATE preferable for resetting book in this exercise?
+
+`TRUNCATE TABLE book;` removes every row while preserving the table definition and resets the `AUTO_INCREMENT` counter to its initial value. It is generally more efficient than deleting every row individually when the intention is to empty the entire table. The following `SELECT COUNT(*)` verifies that the table contains zero rows. Note that TRUNCATE is DDL, causes an implicit commit, and is blocked when another table has a foreign key referencing the table being truncated.
+
+### Q21. Why is ALTER TABLE generally better than dropping and recreating a production table?
+
+Two reasons are:
+
+1. **Preserves existing data:** `ALTER TABLE` changes the required part of the schema without intentionally deleting all existing table records.
+2. **Preserves database dependencies and configuration more safely:** It avoids having to recreate indexes, constraints, foreign keys, grants, triggers, and other dependent objects manually, reducing the risk of omissions and application downtime. The exact locking and availability impact of an ALTER operation depends on the MySQL version and alteration being performed, so it should still be planned and tested.
+
+Dropping and recreating can be acceptable for a disposable development or test table that contains no data or dependencies worth preserving, or when a planned migration intentionally replaces the table after a verified backup and dependency review.
+
+---
+
 ---
 
 **End of MySQL Practical – Session 1**
